@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="البوابة المركزية الموحدة لتشغيل منظومات مدرسة الساحل للتعليم الخاص">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>منظومة مدرسة الساحل | AL SAHA SCHOOL PORTAL</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/alariby-pixel/Ali/main/assets/images/1.png">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/alariby-pixel/Ali/main/assets/images/1.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مدرسة الساحل">
+
+  <!-- Cairo Arabic Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Portal Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="portal-shell" class="portal-shell">
+
+    <!-- ==================== الشريط العلوي ==================== -->
+    <header class="topbar" role="banner">
+      <div class="topbar-start">
+        <button id="menu-toggle-btn" class="icon-btn" type="button" aria-label="تبديل القائمة الجانبية" aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div id="brand-home-trigger" class="brand-group" role="button" tabindex="0" title="العودة إلى الصفحة الرئيسية">
+          <div class="brand-logo-wrap">
+            <img id="topbar-school-logo" src="https://raw.githubusercontent.com/alariby-pixel/Ali/main/assets/images/1.png" alt="شعار مدرسة الساحل" referrerpolicy="no-referrer">
+            <span class="brand-logo-fallback" aria-hidden="true">س</span>
+          </div>
+          <div class="brand-text">
+            <span id="topbar-title" class="brand-title">منظومة مدرسة الساحل</span>
+            <span id="topbar-subtitle" class="brand-sub">AL SAHA SCHOOL PORTAL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- مؤشر المنظومة المفتوحة حالياً -->
+      <div class="topbar-center">
+        <div id="active-indicator" class="active-indicator is-home" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="active-indicator-label" class="active-indicator-label">لوحة التحكم الرئيسية</span>
+        </div>
+      </div>
+
+      <!-- أدوات التحكم وشعار الوزارة -->
+      <div class="topbar-end">
+        <div id="workspace-actions" class="topbar-workspace-actions hidden">
+          <button id="btn-home" class="topbar-btn primary" type="button" title="العودة إلى الصفحة الرئيسية">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+            <span class="btn-label">الرئيسية</span>
+          </button>
+
+          <button id="btn-reload-app" class="topbar-btn" type="button" title="إعادة تحميل المنظومة الحالية">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+            <span class="btn-label">تحديث</span>
+          </button>
+
+          <button id="btn-open-external" class="topbar-btn" type="button" title="فتح المنظومة في نافذة مستقلة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span class="btn-label">نافذة مستقلة</span>
+          </button>
+
+          <button id="btn-fullscreen" class="icon-btn" type="button" title="وضع ملء الشاشة" aria-label="وضع ملء الشاشة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button id="btn-install-app" class="topbar-btn install-btn hidden" type="button" title="تثبيت البوابة كتطبيق على جهازك" aria-label="تثبيت البوابة كتطبيق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label">تثبيت التطبيق</span>
+        </button>
+
+        <div class="ministry-badge" title="وزارة التربية والتعليم">
+          <img id="topbar-ministry-logo" src="https://raw.githubusercontent.com/alariby-pixel/Ali/main/assets/images/3.png" alt="شعار وزارة التربية والتعليم" referrerpolicy="no-referrer">
+          <span id="topbar-ministry-label">وزارة التربية والتعليم</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- شريط تنبيه انقطاع الاتصال -->
+    <div id="offline-banner" class="offline-banner" role="alert">
+      <span>لا يوجد اتصال بالإنترنت حالياً. يرجى التحقق من الشبكة لتشغيل المنظومات السحابية.</span>
+    </div>
+
+    <!-- ==================== جسم البوابة ==================== -->
+    <div class="portal-body">
+
+      <!-- القائمة الجانبية القابلة للطي -->
+      <aside id="sidebar" class="sidebar" aria-label="قائمة المنظومات">
+        <div class="sidebar-header">
+          <div class="sidebar-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="sidebar-search" class="sidebar-search" type="search" placeholder="بحث في المنظومات..." aria-label="بحث في المنظومات">
+          </div>
+        </div>
+
+        <nav id="sidebar-nav" class="sidebar-nav">
+          <!-- يتم تعبئتها تلقائياً من apps-config.js -->
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-meta">
+            <strong id="sidebar-apps-count">0 منظومات مفعّلة</strong>
+            <span id="sidebar-sessions-count">0 جلسات مفتوحة</span>
+          </div>
+          <button id="sidebar-collapse-btn" class="collapse-btn" type="button" title="طي أو توسيع القائمة الجانبية" aria-label="طي أو توسيع القائمة الجانبية">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- خلفية معتمة عند فتح القائمة على الهاتف -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- المنطقة الرئيسية -->
+      <main class="main-area" role="main">
+
+        <!-- 1. لوحة التحكم الرئيسية -->
+        <section id="dashboard-view" class="dashboard-view" aria-label="لوحة التحكم الرئيسية">
+          <!-- البطاقة الترحيبية -->
+          <div class="welcome-card">
+            <div class="welcome-main">
+              <div class="welcome-logo">
+                <img id="hero-school-logo" alt="شعار مدرسة الساحل للتعليم الخاص" referrerpolicy="no-referrer">
+              </div>
+              <div class="welcome-copy">
+                <h1 id="hero-title">مرحباً بكم في بوابة مدرسة الساحل للتعليم الخاص</h1>
+                <p id="hero-subtitle">البوابة المركزية الموحدة لتشغيل وإدارة المنظومات الإدارية والأكاديمية</p>
+                <div class="welcome-meta-row">
+                  <span class="meta-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span id="today-date">--</span>
+                  </span>
+                  <span class="meta-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <span id="hero-apps-count">0 منظومات متاحة</span>
+                  </span>
+                  <span class="meta-pill" id="network-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                      <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                    </svg>
+                    <span id="network-status-text">متصل بالشبكة</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="welcome-side">
+              <div class="welcome-ministry">
+                <img id="hero-ministry-logo" src="https://raw.githubusercontent.com/alariby-pixel/Ali/main/assets/images/3.png" alt="شعار وزارة التربية والتعليم" referrerpolicy="no-referrer">
+                <div class="welcome-ministry-text">
+                  <small>تحت إشراف</small>
+                  <strong id="hero-ministry-label">وزارة التربية والتعليم</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- شريط العنوان وتصنيف المنظومات -->
+          <div class="section-toolbar">
+            <div class="section-heading">
+              <h2>المنظومات المتاحة</h2>
+              <span id="grid-count-badge" class="count-badge">0</span>
+            </div>
+            <div id="category-filters" class="category-filters" role="tablist" aria-label="تصفية حسب التصنيف"></div>
+          </div>
+
+          <!-- شبكة بطاقات المنظومات -->
+          <div id="apps-grid" class="apps-grid">
+            <!-- يتم توليد البطاقات ديناميكياً من apps-config.js -->
+          </div>
+        </section>
+
+        <!-- 2. مساحة تشغيل المنظومات (Iframe Pool) -->
+        <section id="workspace-view" class="workspace-view hidden" aria-label="مساحة عمل المنظومة">
+          <div id="iframe-pool" class="iframe-pool"></div>
+
+          <!-- شاشة التحميل الاحترافية -->
+          <div id="loading-overlay" class="workspace-overlay" role="status" aria-live="polite">
+            <div class="loader-card">
+              <div class="loader-logo-ring">
+                <div class="loader-spinner" aria-hidden="true"></div>
+                <img id="loader-school-logo" alt="شعار المدرسة" referrerpolicy="no-referrer">
+              </div>
+              <h3 id="loader-title">جاري فتح المنظومة...</h3>
+              <p id="loader-desc">يتم الآن تحميل المنظومة مع الحفاظ على جلسة المستخدم وبياناتها الأصلية.</p>
+              <div class="loader-actions">
+                <button id="loader-open-external" class="btn-outline" type="button">فتح في نافذة مستقلة</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- شاشة معالجة فشل التحميل أو عدم السماح بالتضمين -->
+          <div id="fallback-overlay" class="workspace-overlay" role="alert">
+            <div class="loader-card">
+              <div class="fallback-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <h3 id="fallback-title">تعذّر عرض المنظومة داخل البوابة</h3>
+              <p id="fallback-desc">قد يكون الاتصال بطيئاً أو أن المتصفح يمنع تضمين هذه المنظومة حالياً. يمكنك إعادة المحاولة أو فتحها مباشرة في نافذة مستقلة.</p>
+              <div class="loader-actions">
+                <button id="fallback-retry-btn" class="btn-outline" type="button">إعادة المحاولة</button>
+                <button id="fallback-external-btn" class="btn-solid" type="button">فتح في نافذة مستقلة</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ==================== التذييل ==================== -->
+    <footer class="portal-footer" role="contentinfo">
+      <span id="footer-text">جميع الحقوق محفوظة لمدرسة الساحل للتعليم الخاص</span>
+      <span class="footer-version">AL SAHA SCHOOL PORTAL</span>
+    </footer>
+  </div>
+
+  <!-- نافذة إرشادات التثبيت لهواتف iPhone / iPad -->
+  <div id="install-modal" class="install-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title" hidden>
+    <div class="install-modal-card">
+      <div class="install-modal-header">
+        <h3 id="install-modal-title">تثبيت بوابة مدرسة الساحل كتطبيق</h3>
+        <button id="install-modal-close" class="install-modal-close" type="button" aria-label="إغلاق">&times;</button>
+      </div>
+      <p id="install-modal-desc" class="install-modal-desc">
+        لتثبيت البوابة على الشاشة الرئيسية في أجهزة iPhone وiPad عبر متصفح Safari، اتبع الخطوتين التاليتين:
+      </p>
+      <ol class="install-steps">
+        <li>اضغط على زر <strong>المشاركة (Share)</strong> أسفل شاشة Safari.</li>
+        <li>اختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong> ثم اضغط <strong>إضافة</strong>.</li>
+      </ol>
+      <div class="install-modal-actions">
+        <button id="install-modal-ok" class="btn-launch" type="button">حسناً، فهمت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ملف الإعدادات المركزي أولاً ثم محرك التشغيل -->
+  <script src="apps-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

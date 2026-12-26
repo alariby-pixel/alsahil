@@ -1,0 +1,28 @@
+{
+  "name": "منظومة مدرسة الساحل | AL SAHA SCHOOL PORTAL",
+  "short_name": "مدرسة الساحل",
+  "description": "البوابة المركزية الموحدة لتشغيل منظومات مدرسة الساحل للتعليم الخاص",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/alariby-pixel/Ali/main/assets/images/1.png",
+      "sizes": "3264x3264",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/alariby-pixel/Ali/main/assets/images/1.png",
+      "sizes": "3264x3264",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
