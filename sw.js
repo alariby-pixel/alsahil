@@ -9,7 +9,7 @@
  * ============================================================================
  */
 
-const CACHE_NAME = 'alsaha-portal-shell-v3';
+const CACHE_NAME = 'alsaha-portal-shell-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',

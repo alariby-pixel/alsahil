@@ -118,6 +118,9 @@
     fallbackExternalBtn: document.getElementById('fallback-external-btn'),
 
     footerText: document.getElementById('footer-text'),
+    btnThemeToggle: document.getElementById('btn-theme-toggle'),
+    themeIconMoon: document.getElementById('theme-icon-moon'),
+    themeIconSun: document.getElementById('theme-icon-sun'),
     btnInstallApp: document.getElementById('btn-install-app'),
     installModal: document.getElementById('install-modal'),
     installModalClose: document.getElementById('install-modal-close'),
@@ -184,19 +187,19 @@
      -------------------------------------------------------------------------- */
   function initBranding() {
     if (config.portalNameAr) {
-      dom.topbarTitle.textContent = config.portalNameAr;
+      if (dom.topbarTitle) dom.topbarTitle.textContent = config.portalNameAr;
       document.title = `${config.portalNameAr} | ${config.portalNameEn || 'PORTAL'}`;
     }
-    if (config.portalNameEn) {
+    if (config.portalNameEn && dom.topbarSubtitle) {
       dom.topbarSubtitle.textContent = config.portalNameEn;
     }
-    if (config.schoolFullName) {
+    if (config.schoolFullName && dom.heroTitle) {
       dom.heroTitle.textContent = `مرحباً بكم في بوابة ${config.schoolFullName}`;
     }
-    if (config.subtitle) {
+    if (config.subtitle && dom.heroSubtitle) {
       dom.heroSubtitle.textContent = config.subtitle;
     }
-    if (config.footerText) {
+    if (config.footerText && dom.footerText) {
       dom.footerText.textContent = config.footerText;
     }
 
@@ -218,13 +221,15 @@
       }
     });
 
-    dom.topbarMinistryLabel.textContent = ministryLabel;
-    dom.heroMinistryLabel.textContent = ministryLabel;
-    dom.todayDate.textContent = formatArabicDate();
+    if (dom.topbarMinistryLabel) dom.topbarMinistryLabel.textContent = ministryLabel;
+    if (dom.heroMinistryLabel) dom.heroMinistryLabel.textContent = ministryLabel;
+    if (dom.todayDate) dom.todayDate.textContent = formatArabicDate();
 
     const appsLabel = formatCountAr(apps.length, 'منظومة مفعّلة', 'منظومتان مفعّلتان', 'منظومات مفعّلة');
-    dom.sidebarAppsCount.textContent = appsLabel;
-    dom.heroAppsCount.textContent = formatCountAr(apps.length, 'منظومة متاحة', 'منظومتان متاحتان', 'منظومات متاحة');
+    if (dom.sidebarAppsCount) dom.sidebarAppsCount.textContent = appsLabel;
+    if (dom.heroAppsCount) {
+      dom.heroAppsCount.textContent = formatCountAr(apps.length, 'منظومة متاحة', 'منظومتان متاحتان', 'منظومات متاحة');
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -257,39 +262,34 @@
       return;
     }
 
-    // تجميع المنظومات حسب التصنيف للحفاظ على التنظيم مع التوسع (20+ منظومة)
-    const groups = new Map();
-    filteredApps.forEach((app) => {
-      const cat = app.category || 'المنظومات';
-      if (!groups.has(cat)) groups.set(cat, []);
-      groups.get(cat).push(app);
-    });
-
-    groups.forEach((groupApps, categoryName) => {
-      html += `<div class="nav-section-title">${escapeHtml(categoryName)}</div>`;
-      groupApps.forEach((app) => {
-        const isExternal = app.openMode === 'external';
-        const isActive = !isExternal && state.activeView === 'app' && state.activeAppId === app.id;
-        const hasSession = !isExternal && state.frames.has(app.id);
-        const iconHtml = app.logo
-          ? `<span class="nav-item-icon has-logo"><img src="${escapeHtml(app.logo)}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async"></span>`
-          : `<span class="nav-item-icon">${getIcon(app.icon)}</span>`;
-        const trailingHtml = isExternal
-          ? `<span class="nav-external-indicator" title="يفتح في نافذة مستقلة">${ICONS.external}</span>`
-          : `<span class="nav-session-dot" title="جلسة مفتوحة"></span>`;
-        html += `
-          <button
-            class="nav-item ${isActive ? 'active' : ''} ${hasSession ? 'has-session' : ''} ${isExternal ? 'is-external' : ''}"
-            type="button"
-            data-app-id="${escapeHtml(app.id)}"
-            title="${escapeHtml(app.name)}${isExternal ? ' (يفتح في نافذة مستقلة)' : ''}"
-          >
-            ${iconHtml}
-            <span class="nav-item-label">${escapeHtml(app.name)}</span>
-            ${trailingHtml}
-          </button>
-        `;
-      });
+    // عرض المنظومات مباشرة بالترتيب المعتمد دون عناوين تصنيف نصية للحفاظ على تناسق القائمة الجانبية
+    let addedExternalDivider = false;
+    filteredApps.forEach((app, idx) => {
+      const isExternal = app.openMode === 'external';
+      if (isExternal && !addedExternalDivider && idx > 0) {
+        html += `<div class="nav-divider"></div>`;
+        addedExternalDivider = true;
+      }
+      const isActive = !isExternal && state.activeView === 'app' && state.activeAppId === app.id;
+      const hasSession = !isExternal && state.frames.has(app.id);
+      const iconHtml = app.logo
+        ? `<span class="nav-item-icon has-logo"><img src="${escapeHtml(app.logo)}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async"></span>`
+        : `<span class="nav-item-icon">${getIcon(app.icon)}</span>`;
+      const trailingHtml = isExternal
+        ? `<span class="nav-external-indicator" title="يفتح في نافذة مستقلة">${ICONS.external}</span>`
+        : `<span class="nav-session-dot" title="جلسة مفتوحة"></span>`;
+      html += `
+        <button
+          class="nav-item ${isActive ? 'active' : ''} ${hasSession ? 'has-session' : ''} ${isExternal ? 'is-external' : ''}"
+          type="button"
+          data-app-id="${escapeHtml(app.id)}"
+          title="${escapeHtml(app.name)}${isExternal ? ' (يفتح في نافذة مستقلة)' : ''}"
+        >
+          ${iconHtml}
+          <span class="nav-item-label">${escapeHtml(app.name)}</span>
+          ${trailingHtml}
+        </button>
+      `;
     });
 
     dom.sidebarNav.innerHTML = html;
@@ -760,6 +760,55 @@
   }
 
   /* --------------------------------------------------------------------------
+     11.4. التبديل بين وضع النهار والوضع المظلم (Light / Dark Mode)
+     -------------------------------------------------------------------------- */
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+
+    if (dom.themeIconMoon) dom.themeIconMoon.classList.toggle('hidden', isDark);
+    if (dom.themeIconSun) dom.themeIconSun.classList.toggle('hidden', !isDark);
+
+    if (dom.btnThemeToggle) {
+      const label = isDark ? 'التبديل إلى وضع النهار' : 'التبديل إلى الوضع المظلم';
+      dom.btnThemeToggle.title = label;
+      dom.btnThemeToggle.setAttribute('aria-label', label);
+    }
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#060f1f' : '#0b1f3a');
+    }
+
+    try {
+      localStorage.setItem('alsaha_portal_theme', isDark ? 'dark' : 'light');
+    } catch (_) {}
+  }
+
+  function initThemeToggle() {
+    let savedTheme = 'light';
+    try {
+      const stored = localStorage.getItem('alsaha_portal_theme');
+      if (stored === 'dark' || stored === 'light') {
+        savedTheme = stored;
+      }
+    } catch (_) {}
+
+    applyTheme(savedTheme);
+
+    if (dom.btnThemeToggle) {
+      dom.btnThemeToggle.addEventListener('click', () => {
+        const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        applyTheme(isCurrentlyDark ? 'light' : 'dark');
+      });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      11.5. تفعيل التثبيت كتطبيق (PWA Install — Android / Windows / macOS / iOS)
      -------------------------------------------------------------------------- */
   function isStandaloneMode() {
@@ -911,6 +960,7 @@
     renderSidebar();
     renderDashboardCards();
     updateNetworkStatus();
+    initThemeToggle();
     bindEvents();
     initPwaInstall();
     handleRouteFromHash();
