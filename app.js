@@ -121,7 +121,9 @@
     btnInstallApp: document.getElementById('btn-install-app'),
     installModal: document.getElementById('install-modal'),
     installModalClose: document.getElementById('install-modal-close'),
-    installModalOk: document.getElementById('install-modal-ok')
+    installModalOk: document.getElementById('install-modal-ok'),
+    installModalDesc: document.getElementById('install-modal-desc'),
+    installModalSteps: document.getElementById('install-modal-steps')
   };
 
   /* --------------------------------------------------------------------------
@@ -266,18 +268,25 @@
     groups.forEach((groupApps, categoryName) => {
       html += `<div class="nav-section-title">${escapeHtml(categoryName)}</div>`;
       groupApps.forEach((app) => {
-        const isActive = state.activeView === 'app' && state.activeAppId === app.id;
-        const hasSession = state.frames.has(app.id);
+        const isExternal = app.openMode === 'external';
+        const isActive = !isExternal && state.activeView === 'app' && state.activeAppId === app.id;
+        const hasSession = !isExternal && state.frames.has(app.id);
+        const iconHtml = app.logo
+          ? `<span class="nav-item-icon has-logo"><img src="${escapeHtml(app.logo)}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async"></span>`
+          : `<span class="nav-item-icon">${getIcon(app.icon)}</span>`;
+        const trailingHtml = isExternal
+          ? `<span class="nav-external-indicator" title="يفتح في نافذة مستقلة">${ICONS.external}</span>`
+          : `<span class="nav-session-dot" title="جلسة مفتوحة"></span>`;
         html += `
           <button
-            class="nav-item ${isActive ? 'active' : ''} ${hasSession ? 'has-session' : ''}"
+            class="nav-item ${isActive ? 'active' : ''} ${hasSession ? 'has-session' : ''} ${isExternal ? 'is-external' : ''}"
             type="button"
             data-app-id="${escapeHtml(app.id)}"
-            title="${escapeHtml(app.name)}"
+            title="${escapeHtml(app.name)}${isExternal ? ' (يفتح في نافذة مستقلة)' : ''}"
           >
-            <span class="nav-item-icon">${getIcon(app.icon)}</span>
+            ${iconHtml}
             <span class="nav-item-label">${escapeHtml(app.name)}</span>
-            <span class="nav-session-dot" title="جلسة مفتوحة"></span>
+            ${trailingHtml}
           </button>
         `;
       });
@@ -333,24 +342,30 @@
 
     dom.appsGrid.innerHTML = visibleApps
       .map((app) => {
-        const hasSession = state.frames.has(app.id);
-        const launchLabel = hasSession ? 'متابعة العمل في المنظومة' : 'تشغيل المنظومة';
-        return `
-          <article class="app-card ${hasSession ? 'has-session' : ''}" data-card-id="${escapeHtml(app.id)}">
-            <div class="app-card-top">
-              <div class="app-card-icon">${getIcon(app.icon)}</div>
-              <div class="app-card-badges">
-                <span class="cat-badge">${escapeHtml(app.category || 'منظومة مدرسية')}</span>
-                <span class="session-badge">جلسة نشطة</span>
-              </div>
-            </div>
-
-            <div class="app-card-body">
-              <h3>${escapeHtml(app.name)}</h3>
-              <p>${escapeHtml(app.description || 'تشغيل المنظومة مباشرة داخل بوابة مدرسة الساحل الموحدة.')}</p>
-            </div>
-
-            <div class="app-card-actions">
+        const isExternal = app.openMode === 'external';
+        const hasSession = !isExternal && state.frames.has(app.id);
+        const launchLabel = isExternal
+          ? 'فتح في نافذة مستقلة'
+          : (hasSession ? 'متابعة العمل في المنظومة' : 'تشغيل المنظومة');
+        const cardIconHtml = app.logo
+          ? `<div class="app-card-icon has-logo"><img src="${escapeHtml(app.logo)}" alt="${escapeHtml(app.name)}" referrerpolicy="no-referrer" loading="lazy" decoding="async"></div>`
+          : `<div class="app-card-icon">${getIcon(app.icon)}</div>`;
+        const modeBadgeHtml = isExternal
+          ? `<span class="external-mode-badge">نافذة مستقلة</span>`
+          : `<span class="session-badge">جلسة نشطة</span>`;
+        const actionsHtml = isExternal
+          ? `
+              <a
+                class="btn-launch is-external"
+                href="${escapeHtml(app.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>${launchLabel}</span>
+                ${ICONS.external}
+              </a>
+            `
+          : `
               <button class="btn-launch" type="button" data-launch-id="${escapeHtml(app.id)}">
                 <span>${launchLabel}</span>
                 ${ICONS.launch}
@@ -365,6 +380,24 @@
               >
                 ${ICONS.external}
               </a>
+            `;
+        return `
+          <article class="app-card ${hasSession ? 'has-session' : ''} ${isExternal ? 'is-external' : ''}" data-card-id="${escapeHtml(app.id)}">
+            <div class="app-card-top">
+              ${cardIconHtml}
+              <div class="app-card-badges">
+                <span class="cat-badge">${escapeHtml(app.category || 'منظومة مدرسية')}</span>
+                ${modeBadgeHtml}
+              </div>
+            </div>
+
+            <div class="app-card-body">
+              <h3>${escapeHtml(app.name)}</h3>
+              <p>${escapeHtml(app.description || 'تشغيل المنظومة عبر بوابة مدرسة الساحل الموحدة.')}</p>
+            </div>
+
+            <div class="app-card-actions">
+              ${actionsHtml}
             </div>
           </article>
         `;
@@ -415,6 +448,7 @@
 
     // إذا كانت منظومة مستقبلية مضبوطة على الفتح الخارجي فقط
     if (app.openMode === 'external') {
+      closeMobileSidebar();
       window.open(app.url, '_blank', 'noopener,noreferrer');
       return;
     }
@@ -754,10 +788,36 @@
     }
   }
 
+  function isAndroidDevice() {
+    return /Android/i.test(window.navigator.userAgent || '');
+  }
+
   function openInstallModal() {
-    if (dom.installModal) {
-      dom.installModal.hidden = false;
+    if (!dom.installModal) return;
+
+    if (dom.installModalDesc && dom.installModalSteps) {
+      if (isIosDevice()) {
+        dom.installModalDesc.textContent =
+          'لتثبيت البوابة على الشاشة الرئيسية في أجهزة iPhone وiPad عبر متصفح Safari، اتبع الخطوتين التاليتين:';
+        dom.installModalSteps.innerHTML =
+          '<li>اضغط على زر <strong>المشاركة (Share)</strong> أسفل شاشة Safari.</li>' +
+          '<li>اختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong> ثم اضغط <strong>إضافة</strong>.</li>';
+      } else if (isAndroidDevice()) {
+        dom.installModalDesc.textContent =
+          'لتثبيت البوابة كتطبيق على هاتف Android، اتبع الخطوتين التاليتين:';
+        dom.installModalSteps.innerHTML =
+          '<li>اضغط على قائمة المتصفح <strong>(⋮)</strong> في أعلى الشاشة.</li>' +
+          '<li>اختر <strong>«تثبيت التطبيق» (Install app)</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</li>';
+      } else {
+        dom.installModalDesc.textContent =
+          'لتثبيت البوابة كتطبيق مستقل على سطح المكتب في متصفح Chrome أو Edge أو Brave:';
+        dom.installModalSteps.innerHTML =
+          '<li>اضغط على أيقونة <strong>التثبيت</strong> في شريط العنوان، أو افتح قائمة المتصفح <strong>(☰ / ⋮)</strong> في الزاوية العلوية.</li>' +
+          '<li>اختر <strong>«الحفظ والمشاركة / Save and share»</strong> ثم <strong>«تثبيت الصفحة كتطبيق» (Install page as app)</strong>.</li>';
+      }
     }
+
+    dom.installModal.hidden = false;
   }
 
   function closeInstallModal() {
@@ -784,12 +844,10 @@
       return;
     }
 
-    // إظهار الزر تلقائياً على أجهزة iPhone / iPad لعرض خطوات التثبيت عبر Safari
-    if (isIosDevice()) {
-      showInstallButton();
-    }
+    // إظهار زر التثبيت دائماً ما دامت البوابة مفتوحة داخل المتصفح وليست مثبّتة بعد
+    showInstallButton();
 
-    // التقاط حدث التثبيت الرسمي في Chrome / Edge / Android
+    // التقاط حدث التثبيت الرسمي بنقرة واحدة في Chrome / Edge / Brave / Android
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredInstallPrompt = e;

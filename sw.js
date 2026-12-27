@@ -9,14 +9,16 @@
  * ============================================================================
  */
 
-const CACHE_NAME = 'alsaha-portal-shell-v1';
+const CACHE_NAME = 'alsaha-portal-shell-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './style.css',
   './apps-config.js',
   './app.js',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
