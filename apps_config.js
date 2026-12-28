@@ -106,7 +106,7 @@ window.PORTAL_APPS = [
     id: 'alsaha-edu-platform',
     name: 'منصة مدرسة الساحل التعليمية',
     shortName: 'منصة الساحل التعليمية',
-    url: 'https://sites.google.com/view/alsahaalschool',
+    url: 'https://alsahaal.school-ly.workers.dev',
     logo: LOGO_BASE + '1.png',
     icon: 'library',
     description: 'المنصة التعليمية الرسمية لمدرسة الساحل للتعليم الخاص.',
