@@ -72,6 +72,20 @@ window.PORTAL_APPS = [
     openMode: 'iframe',
     accent: 'navy'
   },
+  {
+    id: 'alsaha-edu-platform',
+    name: 'منصة مدرسة الساحل التعليمية',
+    shortName: 'منصة الساحل التعليمية',
+    url: 'https://alsahaal.school-ly.workers.dev/',
+    logo: LOGO_BASE + '1.png',
+    icon: 'library',
+    description: 'المنصة التعليمية الرسمية لمدرسة الساحل للتعليم الخاص، تعمل مضمّنة مباشرة داخل البوابة.',
+    category: 'منظومات المدرسة الداخلية',
+    enabled: true,
+    order: 3,
+    openMode: 'iframe',
+    accent: 'blue'
+  },
 
   /* ==================== المنظومات والمنصات الخارجية (فتح في نافذة مستقلة) ==================== */
   {
@@ -84,7 +98,7 @@ window.PORTAL_APPS = [
     description: 'إدارة بيانات الطلبة والنتائج والامتحانات عبر المنظومة الإلكترونية.',
     category: 'المنظومات والمنصات الخارجية',
     enabled: true,
-    order: 3,
+    order: 4,
     openMode: 'external',
     accent: 'blue'
   },
@@ -98,23 +112,9 @@ window.PORTAL_APPS = [
     description: 'الوصول إلى الخدمات الإلكترونية الرسمية الخاصة بوزارة التربية والتعليم.',
     category: 'المنظومات والمنصات الخارجية',
     enabled: true,
-    order: 4,
-    openMode: 'external',
-    accent: 'navy'
-  },
-  {
-    id: 'alsaha-edu-platform',
-    name: 'منصة مدرسة الساحل التعليمية',
-    shortName: 'منصة الساحل التعليمية',
-    url: 'https://alsahaal.school-ly.workers.dev',
-    logo: LOGO_BASE + '1.png',
-    icon: 'library',
-    description: 'المنصة التعليمية الرسمية لمدرسة الساحل للتعليم الخاص.',
-    category: 'المنظومات والمنصات الخارجية',
-    enabled: true,
     order: 5,
     openMode: 'external',
-    accent: 'blue'
+    accent: 'navy'
   },
   {
     id: 'private-edu-benghazi',
